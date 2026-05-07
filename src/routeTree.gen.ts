@@ -9,8 +9,62 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TreinosRouteImport } from './routes/treinos'
+import { Route as RotinaRouteImport } from './routes/rotina'
+import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as ComunidadeRouteImport } from './routes/comunidade'
+import { Route as ChatRouteImport } from './routes/chat'
+import { Route as CaixinhaRouteImport } from './routes/caixinha'
+import { Route as CabeloRouteImport } from './routes/cabelo'
+import { Route as BanhoRouteImport } from './routes/banho'
+import { Route as AlimentacaoRouteImport } from './routes/alimentacao'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TreinosRoute = TreinosRouteImport.update({
+  id: '/treinos',
+  path: '/treinos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RotinaRoute = RotinaRouteImport.update({
+  id: '/rotina',
+  path: '/rotina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PerfilRoute = PerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ComunidadeRoute = ComunidadeRouteImport.update({
+  id: '/comunidade',
+  path: '/comunidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChatRoute = ChatRouteImport.update({
+  id: '/chat',
+  path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaixinhaRoute = CaixinhaRouteImport.update({
+  id: '/caixinha',
+  path: '/caixinha',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CabeloRoute = CabeloRouteImport.update({
+  id: '/cabelo',
+  path: '/cabelo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BanhoRoute = BanhoRouteImport.update({
+  id: '/banho',
+  path: '/banho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AlimentacaoRoute = AlimentacaoRouteImport.update({
+  id: '/alimentacao',
+  path: '/alimentacao',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -19,28 +73,158 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/alimentacao': typeof AlimentacaoRoute
+  '/banho': typeof BanhoRoute
+  '/cabelo': typeof CabeloRoute
+  '/caixinha': typeof CaixinhaRoute
+  '/chat': typeof ChatRoute
+  '/comunidade': typeof ComunidadeRoute
+  '/perfil': typeof PerfilRoute
+  '/rotina': typeof RotinaRoute
+  '/treinos': typeof TreinosRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/alimentacao': typeof AlimentacaoRoute
+  '/banho': typeof BanhoRoute
+  '/cabelo': typeof CabeloRoute
+  '/caixinha': typeof CaixinhaRoute
+  '/chat': typeof ChatRoute
+  '/comunidade': typeof ComunidadeRoute
+  '/perfil': typeof PerfilRoute
+  '/rotina': typeof RotinaRoute
+  '/treinos': typeof TreinosRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/alimentacao': typeof AlimentacaoRoute
+  '/banho': typeof BanhoRoute
+  '/cabelo': typeof CabeloRoute
+  '/caixinha': typeof CaixinhaRoute
+  '/chat': typeof ChatRoute
+  '/comunidade': typeof ComunidadeRoute
+  '/perfil': typeof PerfilRoute
+  '/rotina': typeof RotinaRoute
+  '/treinos': typeof TreinosRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/alimentacao'
+    | '/banho'
+    | '/cabelo'
+    | '/caixinha'
+    | '/chat'
+    | '/comunidade'
+    | '/perfil'
+    | '/rotina'
+    | '/treinos'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/alimentacao'
+    | '/banho'
+    | '/cabelo'
+    | '/caixinha'
+    | '/chat'
+    | '/comunidade'
+    | '/perfil'
+    | '/rotina'
+    | '/treinos'
+  id:
+    | '__root__'
+    | '/'
+    | '/alimentacao'
+    | '/banho'
+    | '/cabelo'
+    | '/caixinha'
+    | '/chat'
+    | '/comunidade'
+    | '/perfil'
+    | '/rotina'
+    | '/treinos'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AlimentacaoRoute: typeof AlimentacaoRoute
+  BanhoRoute: typeof BanhoRoute
+  CabeloRoute: typeof CabeloRoute
+  CaixinhaRoute: typeof CaixinhaRoute
+  ChatRoute: typeof ChatRoute
+  ComunidadeRoute: typeof ComunidadeRoute
+  PerfilRoute: typeof PerfilRoute
+  RotinaRoute: typeof RotinaRoute
+  TreinosRoute: typeof TreinosRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/treinos': {
+      id: '/treinos'
+      path: '/treinos'
+      fullPath: '/treinos'
+      preLoaderRoute: typeof TreinosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/rotina': {
+      id: '/rotina'
+      path: '/rotina'
+      fullPath: '/rotina'
+      preLoaderRoute: typeof RotinaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/perfil': {
+      id: '/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/comunidade': {
+      id: '/comunidade'
+      path: '/comunidade'
+      fullPath: '/comunidade'
+      preLoaderRoute: typeof ComunidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chat': {
+      id: '/chat'
+      path: '/chat'
+      fullPath: '/chat'
+      preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/caixinha': {
+      id: '/caixinha'
+      path: '/caixinha'
+      fullPath: '/caixinha'
+      preLoaderRoute: typeof CaixinhaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cabelo': {
+      id: '/cabelo'
+      path: '/cabelo'
+      fullPath: '/cabelo'
+      preLoaderRoute: typeof CabeloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/banho': {
+      id: '/banho'
+      path: '/banho'
+      fullPath: '/banho'
+      preLoaderRoute: typeof BanhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/alimentacao': {
+      id: '/alimentacao'
+      path: '/alimentacao'
+      fullPath: '/alimentacao'
+      preLoaderRoute: typeof AlimentacaoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -53,7 +237,26 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AlimentacaoRoute: AlimentacaoRoute,
+  BanhoRoute: BanhoRoute,
+  CabeloRoute: CabeloRoute,
+  CaixinhaRoute: CaixinhaRoute,
+  ChatRoute: ChatRoute,
+  ComunidadeRoute: ComunidadeRoute,
+  PerfilRoute: PerfilRoute,
+  RotinaRoute: RotinaRoute,
+  TreinosRoute: TreinosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
