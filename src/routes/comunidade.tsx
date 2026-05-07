@@ -79,7 +79,7 @@ function Comunidade() {
               {p.imgs.map((img,i)=>(<img key={i} src={img} alt="" className={`object-cover w-full ${p.imgs.length===1?"h-48":"h-24"}`} loading="lazy"/>))}
             </div>
             <div className="mt-3 flex items-center gap-5 text-xs text-muted-foreground">
-              <span className="flex items-center gap-1"><Heart className="size-4 text-primary"/>{p.likes.toLocaleString()}</span>
+              <span className="flex items-center gap-1"><Heart className="size-4 text-primary"/>{p.likes.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".")}</span>
               <span className="flex items-center gap-1"><MessageCircle className="size-4"/>{p.comments}</span>
               <span className="flex items-center gap-1"><Share2 className="size-4"/>{p.shares}</span>
               <Bookmark className="size-4 ml-auto"/>
