@@ -10,9 +10,14 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TreinosRouteImport } from './routes/treinos'
+import { Route as SearchRouteImport } from './routes/search'
 import { Route as RotinaRouteImport } from './routes/rotina'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as NotificationsRouteImport } from './routes/notifications'
+import { Route as NewStoryRouteImport } from './routes/new-story'
+import { Route as NewRouteImport } from './routes/new'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as EditarPerfilRouteImport } from './routes/editar-perfil'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CaixinhaRouteImport } from './routes/caixinha'
@@ -20,10 +25,19 @@ import { Route as CabeloRouteImport } from './routes/cabelo'
 import { Route as BanhoRouteImport } from './routes/banho'
 import { Route as AlimentacaoRouteImport } from './routes/alimentacao'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as MessagesIndexRouteImport } from './routes/messages.index'
+import { Route as UUsernameRouteImport } from './routes/u.$username'
+import { Route as PostIdRouteImport } from './routes/post.$id'
+import { Route as MessagesIdRouteImport } from './routes/messages.$id'
 
 const TreinosRoute = TreinosRouteImport.update({
   id: '/treinos',
   path: '/treinos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
   getParentRoute: () => rootRouteImport,
 } as any)
 const RotinaRoute = RotinaRouteImport.update({
@@ -36,9 +50,29 @@ const PerfilRoute = PerfilRouteImport.update({
   path: '/perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
+const NotificationsRoute = NotificationsRouteImport.update({
+  id: '/notifications',
+  path: '/notifications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewStoryRoute = NewStoryRouteImport.update({
+  id: '/new-story',
+  path: '/new-story',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewRoute = NewRouteImport.update({
+  id: '/new',
+  path: '/new',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditarPerfilRoute = EditarPerfilRouteImport.update({
+  id: '/editar-perfil',
+  path: '/editar-perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComunidadeRoute = ComunidadeRouteImport.update({
@@ -76,6 +110,26 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MessagesIndexRoute = MessagesIndexRouteImport.update({
+  id: '/messages/',
+  path: '/messages/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UUsernameRoute = UUsernameRouteImport.update({
+  id: '/u/$username',
+  path: '/u/$username',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PostIdRoute = PostIdRouteImport.update({
+  id: '/post/$id',
+  path: '/post/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MessagesIdRoute = MessagesIdRouteImport.update({
+  id: '/messages/$id',
+  path: '/messages/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -85,10 +139,19 @@ export interface FileRoutesByFullPath {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/editar-perfil': typeof EditarPerfilRoute
   '/login': typeof LoginRoute
+  '/new': typeof NewRoute
+  '/new-story': typeof NewStoryRoute
+  '/notifications': typeof NotificationsRoute
   '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
+  '/search': typeof SearchRoute
   '/treinos': typeof TreinosRoute
+  '/messages/$id': typeof MessagesIdRoute
+  '/post/$id': typeof PostIdRoute
+  '/u/$username': typeof UUsernameRoute
+  '/messages/': typeof MessagesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -98,10 +161,19 @@ export interface FileRoutesByTo {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/editar-perfil': typeof EditarPerfilRoute
   '/login': typeof LoginRoute
+  '/new': typeof NewRoute
+  '/new-story': typeof NewStoryRoute
+  '/notifications': typeof NotificationsRoute
   '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
+  '/search': typeof SearchRoute
   '/treinos': typeof TreinosRoute
+  '/messages/$id': typeof MessagesIdRoute
+  '/post/$id': typeof PostIdRoute
+  '/u/$username': typeof UUsernameRoute
+  '/messages': typeof MessagesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -112,10 +184,19 @@ export interface FileRoutesById {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/editar-perfil': typeof EditarPerfilRoute
   '/login': typeof LoginRoute
+  '/new': typeof NewRoute
+  '/new-story': typeof NewStoryRoute
+  '/notifications': typeof NotificationsRoute
   '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
+  '/search': typeof SearchRoute
   '/treinos': typeof TreinosRoute
+  '/messages/$id': typeof MessagesIdRoute
+  '/post/$id': typeof PostIdRoute
+  '/u/$username': typeof UUsernameRoute
+  '/messages/': typeof MessagesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,10 +208,19 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/editar-perfil'
     | '/login'
+    | '/new'
+    | '/new-story'
+    | '/notifications'
     | '/perfil'
     | '/rotina'
+    | '/search'
     | '/treinos'
+    | '/messages/$id'
+    | '/post/$id'
+    | '/u/$username'
+    | '/messages/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -140,10 +230,19 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/editar-perfil'
     | '/login'
+    | '/new'
+    | '/new-story'
+    | '/notifications'
     | '/perfil'
     | '/rotina'
+    | '/search'
     | '/treinos'
+    | '/messages/$id'
+    | '/post/$id'
+    | '/u/$username'
+    | '/messages'
   id:
     | '__root__'
     | '/'
@@ -153,10 +252,19 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/editar-perfil'
     | '/login'
+    | '/new'
+    | '/new-story'
+    | '/notifications'
     | '/perfil'
     | '/rotina'
+    | '/search'
     | '/treinos'
+    | '/messages/$id'
+    | '/post/$id'
+    | '/u/$username'
+    | '/messages/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -167,10 +275,19 @@ export interface RootRouteChildren {
   CaixinhaRoute: typeof CaixinhaRoute
   ChatRoute: typeof ChatRoute
   ComunidadeRoute: typeof ComunidadeRoute
+  EditarPerfilRoute: typeof EditarPerfilRoute
   LoginRoute: typeof LoginRoute
+  NewRoute: typeof NewRoute
+  NewStoryRoute: typeof NewStoryRoute
+  NotificationsRoute: typeof NotificationsRoute
   PerfilRoute: typeof PerfilRoute
   RotinaRoute: typeof RotinaRoute
+  SearchRoute: typeof SearchRoute
   TreinosRoute: typeof TreinosRoute
+  MessagesIdRoute: typeof MessagesIdRoute
+  PostIdRoute: typeof PostIdRoute
+  UUsernameRoute: typeof UUsernameRoute
+  MessagesIndexRoute: typeof MessagesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -180,6 +297,13 @@ declare module '@tanstack/react-router' {
       path: '/treinos'
       fullPath: '/treinos'
       preLoaderRoute: typeof TreinosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/rotina': {
@@ -196,11 +320,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/notifications': {
+      id: '/notifications'
+      path: '/notifications'
+      fullPath: '/notifications'
+      preLoaderRoute: typeof NotificationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new-story': {
+      id: '/new-story'
+      path: '/new-story'
+      fullPath: '/new-story'
+      preLoaderRoute: typeof NewStoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/new': {
+      id: '/new'
+      path: '/new'
+      fullPath: '/new'
+      preLoaderRoute: typeof NewRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editar-perfil': {
+      id: '/editar-perfil'
+      path: '/editar-perfil'
+      fullPath: '/editar-perfil'
+      preLoaderRoute: typeof EditarPerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comunidade': {
@@ -252,6 +404,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/messages/': {
+      id: '/messages/'
+      path: '/messages'
+      fullPath: '/messages/'
+      preLoaderRoute: typeof MessagesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/u/$username': {
+      id: '/u/$username'
+      path: '/u/$username'
+      fullPath: '/u/$username'
+      preLoaderRoute: typeof UUsernameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/post/$id': {
+      id: '/post/$id'
+      path: '/post/$id'
+      fullPath: '/post/$id'
+      preLoaderRoute: typeof PostIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/messages/$id': {
+      id: '/messages/$id'
+      path: '/messages/$id'
+      fullPath: '/messages/$id'
+      preLoaderRoute: typeof MessagesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -263,11 +443,30 @@ const rootRouteChildren: RootRouteChildren = {
   CaixinhaRoute: CaixinhaRoute,
   ChatRoute: ChatRoute,
   ComunidadeRoute: ComunidadeRoute,
+  EditarPerfilRoute: EditarPerfilRoute,
   LoginRoute: LoginRoute,
+  NewRoute: NewRoute,
+  NewStoryRoute: NewStoryRoute,
+  NotificationsRoute: NotificationsRoute,
   PerfilRoute: PerfilRoute,
   RotinaRoute: RotinaRoute,
+  SearchRoute: SearchRoute,
   TreinosRoute: TreinosRoute,
+  MessagesIdRoute: MessagesIdRoute,
+  PostIdRoute: PostIdRoute,
+  UUsernameRoute: UUsernameRoute,
+  MessagesIndexRoute: MessagesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

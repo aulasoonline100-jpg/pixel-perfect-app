@@ -31,12 +31,15 @@ function AuthPage() {
     setLoading(true); setMsg(null);
     try {
       if (mode === "signup") {
+        const username = name.toLowerCase().replace(/[^a-z0-9_.]/g, "").slice(0, 20) || `aestra_${Math.random().toString(36).slice(2,8)}`;
         const { error } = await supabase.auth.signUp({
           email, password,
-          options: { emailRedirectTo: window.location.origin, data: { display_name: name } },
+          options: { emailRedirectTo: window.location.origin, data: { display_name: name, username } },
         });
         if (error) throw error;
-        setMsg({ t: "ok", m: "Conta criada ✦ Verifique seu email para confirmar." });
+        // Auto-confirm is on — try sign-in directly
+        await supabase.auth.signInWithPassword({ email, password });
+        nav({ to: "/comunidade" });
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) throw error;

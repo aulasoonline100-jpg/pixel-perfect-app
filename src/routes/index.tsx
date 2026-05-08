@@ -1,7 +1,9 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bell, ChevronRight, Check, Flame } from "lucide-react";
+import { useEffect } from "react";
 import { AppShell } from "@/components/AppShell";
 import { Orb } from "@/components/Orb";
+import { useAuth } from "@/hooks/useAuth";
 import rotinaImg from "@/assets/card-rotina.jpg";
 import alimImg from "@/assets/card-alimentacao.jpg";
 import treinosImg from "@/assets/card-treinos.jpg";
@@ -32,6 +34,10 @@ const cards = [
 ];
 
 function HomePage() {
+  const { user, loading } = useAuth();
+  const nav = useNavigate();
+  useEffect(() => { if (!loading && !user) nav({ to: "/login" }); }, [loading, user, nav]);
+
   return (
     <AppShell>
       <div className="px-5 pt-6 pb-4 flex items-start justify-between">
