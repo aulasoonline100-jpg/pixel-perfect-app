@@ -8,7 +8,7 @@ import { uploadMedia } from "@/lib/social";
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useState } from "react";
 
-export const Route = createFileRoute("/perfil/editar")({
+export const Route = createFileRoute("/editar-perfil")({
   head: () => ({ meta: [{ title: "Editar perfil" }] }),
   component: () => (<AppShell><AuthGate><EditProfile/></AuthGate></AppShell>),
 });

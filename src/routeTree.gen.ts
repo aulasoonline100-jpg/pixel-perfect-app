@@ -17,6 +17,7 @@ import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as NewStoryRouteImport } from './routes/new-story'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as EditarPerfilRouteImport } from './routes/editar-perfil'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CaixinhaRouteImport } from './routes/caixinha'
@@ -27,7 +28,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as MessagesIndexRouteImport } from './routes/messages.index'
 import { Route as UUsernameRouteImport } from './routes/u.$username'
 import { Route as PostIdRouteImport } from './routes/post.$id'
-import { Route as PerfilEditarRouteImport } from './routes/perfil.editar'
 import { Route as MessagesIdRouteImport } from './routes/messages.$id'
 
 const TreinosRoute = TreinosRouteImport.update({
@@ -68,6 +68,11 @@ const NewRoute = NewRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditarPerfilRoute = EditarPerfilRouteImport.update({
+  id: '/editar-perfil',
+  path: '/editar-perfil',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComunidadeRoute = ComunidadeRouteImport.update({
@@ -120,11 +125,6 @@ const PostIdRoute = PostIdRouteImport.update({
   path: '/post/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
-const PerfilEditarRoute = PerfilEditarRouteImport.update({
-  id: '/editar',
-  path: '/editar',
-  getParentRoute: () => PerfilRoute,
-} as any)
 const MessagesIdRoute = MessagesIdRouteImport.update({
   id: '/messages/$id',
   path: '/messages/$id',
@@ -139,16 +139,16 @@ export interface FileRoutesByFullPath {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/editar-perfil': typeof EditarPerfilRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/new-story': typeof NewStoryRoute
   '/notifications': typeof NotificationsRoute
-  '/perfil': typeof PerfilRouteWithChildren
+  '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
   '/search': typeof SearchRoute
   '/treinos': typeof TreinosRoute
   '/messages/$id': typeof MessagesIdRoute
-  '/perfil/editar': typeof PerfilEditarRoute
   '/post/$id': typeof PostIdRoute
   '/u/$username': typeof UUsernameRoute
   '/messages/': typeof MessagesIndexRoute
@@ -161,16 +161,16 @@ export interface FileRoutesByTo {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/editar-perfil': typeof EditarPerfilRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/new-story': typeof NewStoryRoute
   '/notifications': typeof NotificationsRoute
-  '/perfil': typeof PerfilRouteWithChildren
+  '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
   '/search': typeof SearchRoute
   '/treinos': typeof TreinosRoute
   '/messages/$id': typeof MessagesIdRoute
-  '/perfil/editar': typeof PerfilEditarRoute
   '/post/$id': typeof PostIdRoute
   '/u/$username': typeof UUsernameRoute
   '/messages': typeof MessagesIndexRoute
@@ -184,16 +184,16 @@ export interface FileRoutesById {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/editar-perfil': typeof EditarPerfilRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/new-story': typeof NewStoryRoute
   '/notifications': typeof NotificationsRoute
-  '/perfil': typeof PerfilRouteWithChildren
+  '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
   '/search': typeof SearchRoute
   '/treinos': typeof TreinosRoute
   '/messages/$id': typeof MessagesIdRoute
-  '/perfil/editar': typeof PerfilEditarRoute
   '/post/$id': typeof PostIdRoute
   '/u/$username': typeof UUsernameRoute
   '/messages/': typeof MessagesIndexRoute
@@ -208,6 +208,7 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/editar-perfil'
     | '/login'
     | '/new'
     | '/new-story'
@@ -217,7 +218,6 @@ export interface FileRouteTypes {
     | '/search'
     | '/treinos'
     | '/messages/$id'
-    | '/perfil/editar'
     | '/post/$id'
     | '/u/$username'
     | '/messages/'
@@ -230,6 +230,7 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/editar-perfil'
     | '/login'
     | '/new'
     | '/new-story'
@@ -239,7 +240,6 @@ export interface FileRouteTypes {
     | '/search'
     | '/treinos'
     | '/messages/$id'
-    | '/perfil/editar'
     | '/post/$id'
     | '/u/$username'
     | '/messages'
@@ -252,6 +252,7 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/editar-perfil'
     | '/login'
     | '/new'
     | '/new-story'
@@ -261,7 +262,6 @@ export interface FileRouteTypes {
     | '/search'
     | '/treinos'
     | '/messages/$id'
-    | '/perfil/editar'
     | '/post/$id'
     | '/u/$username'
     | '/messages/'
@@ -275,11 +275,12 @@ export interface RootRouteChildren {
   CaixinhaRoute: typeof CaixinhaRoute
   ChatRoute: typeof ChatRoute
   ComunidadeRoute: typeof ComunidadeRoute
+  EditarPerfilRoute: typeof EditarPerfilRoute
   LoginRoute: typeof LoginRoute
   NewRoute: typeof NewRoute
   NewStoryRoute: typeof NewStoryRoute
   NotificationsRoute: typeof NotificationsRoute
-  PerfilRoute: typeof PerfilRouteWithChildren
+  PerfilRoute: typeof PerfilRoute
   RotinaRoute: typeof RotinaRoute
   SearchRoute: typeof SearchRoute
   TreinosRoute: typeof TreinosRoute
@@ -345,6 +346,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editar-perfil': {
+      id: '/editar-perfil'
+      path: '/editar-perfil'
+      fullPath: '/editar-perfil'
+      preLoaderRoute: typeof EditarPerfilRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comunidade': {
@@ -417,13 +425,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PostIdRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/perfil/editar': {
-      id: '/perfil/editar'
-      path: '/editar'
-      fullPath: '/perfil/editar'
-      preLoaderRoute: typeof PerfilEditarRouteImport
-      parentRoute: typeof PerfilRoute
-    }
     '/messages/$id': {
       id: '/messages/$id'
       path: '/messages/$id'
@@ -434,17 +435,6 @@ declare module '@tanstack/react-router' {
   }
 }
 
-interface PerfilRouteChildren {
-  PerfilEditarRoute: typeof PerfilEditarRoute
-}
-
-const PerfilRouteChildren: PerfilRouteChildren = {
-  PerfilEditarRoute: PerfilEditarRoute,
-}
-
-const PerfilRouteWithChildren =
-  PerfilRoute._addFileChildren(PerfilRouteChildren)
-
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AlimentacaoRoute: AlimentacaoRoute,
@@ -453,11 +443,12 @@ const rootRouteChildren: RootRouteChildren = {
   CaixinhaRoute: CaixinhaRoute,
   ChatRoute: ChatRoute,
   ComunidadeRoute: ComunidadeRoute,
+  EditarPerfilRoute: EditarPerfilRoute,
   LoginRoute: LoginRoute,
   NewRoute: NewRoute,
   NewStoryRoute: NewStoryRoute,
   NotificationsRoute: NotificationsRoute,
-  PerfilRoute: PerfilRouteWithChildren,
+  PerfilRoute: PerfilRoute,
   RotinaRoute: RotinaRoute,
   SearchRoute: SearchRoute,
   TreinosRoute: TreinosRoute,
@@ -469,3 +460,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}
