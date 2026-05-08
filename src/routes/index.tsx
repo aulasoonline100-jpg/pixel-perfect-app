@@ -63,10 +63,12 @@ function HomePage() {
             Sua <span className="text-primary font-medium">evolução</span>. Sua melhor versão.
           </p>
         </div>
-        <button className="relative size-10 rounded-full bg-white shadow-card flex items-center justify-center">
+        <Link to="/notifications" aria-label="Notificações" className="relative size-10 rounded-full bg-white shadow-card flex items-center justify-center">
           <Bell className="size-5 text-foreground" />
-          <span className="absolute -top-1 -right-1 size-5 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">3</span>
-        </button>
+          {unread > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">{unread}</span>
+          )}
+        </Link>
       </div>
 
       <section className="px-5 mt-2 grid grid-cols-5 gap-3 items-center">
