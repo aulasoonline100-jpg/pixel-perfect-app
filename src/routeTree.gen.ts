@@ -17,6 +17,7 @@ import { Route as NotificationsRouteImport } from './routes/notifications'
 import { Route as NewStoryRouteImport } from './routes/new-story'
 import { Route as NewRouteImport } from './routes/new'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LeituraRouteImport } from './routes/leitura'
 import { Route as EditarPerfilRouteImport } from './routes/editar-perfil'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as ChatRouteImport } from './routes/chat'
@@ -68,6 +69,11 @@ const NewRoute = NewRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LeituraRoute = LeituraRouteImport.update({
+  id: '/leitura',
+  path: '/leitura',
   getParentRoute: () => rootRouteImport,
 } as any)
 const EditarPerfilRoute = EditarPerfilRouteImport.update({
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
   '/editar-perfil': typeof EditarPerfilRoute
+  '/leitura': typeof LeituraRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/new-story': typeof NewStoryRoute
@@ -162,6 +169,7 @@ export interface FileRoutesByTo {
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
   '/editar-perfil': typeof EditarPerfilRoute
+  '/leitura': typeof LeituraRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/new-story': typeof NewStoryRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
   '/editar-perfil': typeof EditarPerfilRoute
+  '/leitura': typeof LeituraRoute
   '/login': typeof LoginRoute
   '/new': typeof NewRoute
   '/new-story': typeof NewStoryRoute
@@ -209,6 +218,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/comunidade'
     | '/editar-perfil'
+    | '/leitura'
     | '/login'
     | '/new'
     | '/new-story'
@@ -231,6 +241,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/comunidade'
     | '/editar-perfil'
+    | '/leitura'
     | '/login'
     | '/new'
     | '/new-story'
@@ -253,6 +264,7 @@ export interface FileRouteTypes {
     | '/chat'
     | '/comunidade'
     | '/editar-perfil'
+    | '/leitura'
     | '/login'
     | '/new'
     | '/new-story'
@@ -276,6 +288,7 @@ export interface RootRouteChildren {
   ChatRoute: typeof ChatRoute
   ComunidadeRoute: typeof ComunidadeRoute
   EditarPerfilRoute: typeof EditarPerfilRoute
+  LeituraRoute: typeof LeituraRoute
   LoginRoute: typeof LoginRoute
   NewRoute: typeof NewRoute
   NewStoryRoute: typeof NewStoryRoute
@@ -346,6 +359,13 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/leitura': {
+      id: '/leitura'
+      path: '/leitura'
+      fullPath: '/leitura'
+      preLoaderRoute: typeof LeituraRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/editar-perfil': {
@@ -444,6 +464,7 @@ const rootRouteChildren: RootRouteChildren = {
   ChatRoute: ChatRoute,
   ComunidadeRoute: ComunidadeRoute,
   EditarPerfilRoute: EditarPerfilRoute,
+  LeituraRoute: LeituraRoute,
   LoginRoute: LoginRoute,
   NewRoute: NewRoute,
   NewStoryRoute: NewStoryRoute,

@@ -1,9 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bell, ChevronRight, Check, Flame } from "lucide-react";
 import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/AppShell";
 import { Orb } from "@/components/Orb";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import rotinaImg from "@/assets/card-rotina.jpg";
 import alimImg from "@/assets/card-alimentacao.jpg";
 import treinosImg from "@/assets/card-treinos.jpg";
@@ -11,6 +13,7 @@ import banhoImg from "@/assets/card-banho.jpg";
 import cabeloImg from "@/assets/card-cabelo.jpg";
 import caixinhaImg from "@/assets/card-caixinha.jpg";
 import comunidadeImg from "@/assets/card-comunidade.jpg";
+import leituraImg from "@/assets/leitura-hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -29,14 +32,25 @@ const cards = [
   { to: "/banho", img: banhoImg, title: "Banho premium", sub: "Não iniciado" },
   { to: "/cabelo", img: cabeloImg, title: "Cabelo", sub: "Em andamento", progress: 0.4 },
   { to: "/caixinha", img: caixinhaImg, title: "Caixinha do dia", sub: "Disponível", badge: 1 },
+  { to: "/leitura", img: leituraImg, title: "Leitura", sub: "Livro da semana" },
   { to: "/comunidade", img: comunidadeImg, title: "Comunidade", sub: "Novas publicações", badge: 7 },
   { to: "/chat", img: null, title: "Chat com Aestra", sub: "Fale agora", orb: true },
-];
+] as const;
 
 function HomePage() {
   const { user, loading } = useAuth();
   const nav = useNavigate();
   useEffect(() => { if (!loading && !user) nav({ to: "/login" }); }, [loading, user, nav]);
+
+  const notif = useQuery({
+    queryKey: ["home-notif", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { count } = await supabase.from("notifications").select("*", { count: "exact", head: true }).eq("user_id", user!.id).eq("read", false);
+      return count ?? 0;
+    },
+  });
+  const unread = notif.data ?? 0;
 
   return (
     <AppShell>
