@@ -74,7 +74,7 @@ function UserProfile() {
 
   return (
     <>
-      <ScreenHeader title={`@${p.username}`} back="/comunidade" right={own && <Link to="/perfil/editar" className="size-9 rounded-full bg-secondary flex items-center justify-center"><Settings className="size-4"/></Link>}/>
+      <ScreenHeader title={`@${p.username}`} back="/comunidade" right={own && <Link to="/editar-perfil" className="size-9 rounded-full bg-secondary flex items-center justify-center"><Settings className="size-4"/></Link>}/>
       <section className="px-5 flex gap-4 items-start">
         <Avatar url={p.avatar_url} name={p.display_name} size={88} ring/>
         <div className="flex-1">
@@ -90,7 +90,7 @@ function UserProfile() {
 
       <section className="px-5 mt-3 grid grid-cols-2 gap-2">
         {own ? (
-          <Link to="/perfil/editar" className="bg-secondary text-primary text-xs font-semibold py-2.5 rounded-full text-center">Editar perfil</Link>
+          <Link to="/editar-perfil" className="bg-secondary text-primary text-xs font-semibold py-2.5 rounded-full text-center">Editar perfil</Link>
         ) : (
           <button onClick={() => toggleFollow.mutate()} className={`text-xs font-semibold py-2.5 rounded-full ${p.following ? "bg-secondary text-primary" : "bg-gradient-primary text-white shadow-glow"}`}>
             {p.following ? "Seguindo" : "Seguir"}

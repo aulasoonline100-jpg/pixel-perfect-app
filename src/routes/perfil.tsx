@@ -50,7 +50,7 @@ function Perfil() {
         <h1 className="font-serif text-2xl tracking-[0.15em]">@{me.data.username}</h1>
         <div className="flex gap-3 items-center">
           <Share2 className="size-5"/>
-          <Link to="/perfil/editar"><Settings className="size-5"/></Link>
+          <Link to="/editar-perfil"><Settings className="size-5"/></Link>
           <button onClick={logout}><LogOut className="size-5 text-primary"/></button>
         </div>
       </header>
@@ -70,7 +70,7 @@ function Perfil() {
       </section>
 
       <section className="px-5 mt-3 grid grid-cols-2 gap-2">
-        <Link to="/perfil/editar" className="bg-secondary text-primary text-xs font-semibold py-2.5 rounded-full text-center">Editar perfil</Link>
+        <Link to="/editar-perfil" className="bg-secondary text-primary text-xs font-semibold py-2.5 rounded-full text-center">Editar perfil</Link>
         <Link to="/new" className="bg-gradient-primary text-white text-xs font-semibold py-2.5 rounded-full text-center shadow-glow">Publicar</Link>
       </section>
 
