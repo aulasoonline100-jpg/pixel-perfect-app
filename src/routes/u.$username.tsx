@@ -57,14 +57,14 @@ function UserProfile() {
     const { data: their } = await supabase.from("conversation_participants").select("conversation_id").eq("user_id", profile.data.id);
     const mine = new Set((my ?? []).map((x) => x.conversation_id));
     const shared = (their ?? []).find((x) => mine.has(x.conversation_id));
-    if (shared) return nav({ to: `/messages/${shared.conversation_id}` });
+    if (shared) return nav({ to: `/messages/${shared.conversation_id}` as any });
     const { data: conv } = await supabase.from("conversations").insert({}).select().single();
     if (!conv) return;
     await supabase.from("conversation_participants").insert([
       { conversation_id: conv.id, user_id: user.id },
       { conversation_id: conv.id, user_id: profile.data.id },
     ]);
-    nav({ to: `/messages/${conv.id}` });
+    nav({ to: `/messages/${conv.id}` as any });
   };
 
   if (profile.isLoading) return <p className="p-10 text-center text-sm">Carregando…</p>;
