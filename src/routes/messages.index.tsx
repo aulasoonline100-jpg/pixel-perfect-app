@@ -39,7 +39,7 @@ function Inbox() {
       <section className="px-5 space-y-2">
         {list.data?.length === 0 && <p className="text-center text-xs text-muted-foreground py-10">Sem conversas ainda. Comece pelo perfil de alguém ✦</p>}
         {list.data?.map((c: any) => (
-          <Link key={c.id} to={`/messages/${c.id}`} className="flex items-center gap-3 bg-white rounded-2xl p-3 shadow-card">
+          <Link key={c.id} to={`/messages/${c.id}` as any} className="flex items-center gap-3 bg-white rounded-2xl p-3 shadow-card">
             <Avatar url={c.other?.avatar_url} name={c.other?.display_name} size={48}/>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-semibold">{c.other?.display_name ?? "Usuária"}</p>

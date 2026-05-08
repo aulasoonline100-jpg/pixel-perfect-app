@@ -150,13 +150,13 @@ function Comunidade() {
         {feed.data?.map((p) => (
           <article key={p.id} className="bg-white rounded-3xl overflow-hidden shadow-card">
             <div className="flex items-center gap-2 p-3">
-              <Avatar url={p.profiles.avatar_url} name={p.profiles.display_name} size={38} to={`/u/${p.profiles.username}`} />
+              <Avatar url={p.profiles.avatar_url} name={p.profiles.display_name} size={38} to={`/u/${p.profiles.username}` as any} />
               <div className="flex-1">
-                <Link to={`/u/${p.profiles.username}`} className="text-sm font-semibold">{p.profiles.display_name}</Link>
+                <Link to={`/u/${p.profiles.username}` as any} className="text-sm font-semibold">{p.profiles.display_name}</Link>
                 <p className="text-[10px] text-muted-foreground">@{p.profiles.username} • {timeAgo(p.created_at)}</p>
               </div>
             </div>
-            <Link to={`/post/${p.id}`} className="block">
+            <Link to={`/post/${p.id}` as any} className="block">
               {p.media_type === "image" ? (
                 <img src={p.media_url} alt="" className="w-full max-h-[520px] object-cover" loading="lazy"/>
               ) : (
@@ -169,7 +169,7 @@ function Comunidade() {
                   <Heart className={`size-5 ${p.liked ? "fill-primary text-primary" : ""}`}/>
                   <span>{fmt(p.likes_count)}</span>
                 </button>
-                <Link to={`/post/${p.id}`} className="flex items-center gap-1 text-sm">
+                <Link to={`/post/${p.id}` as any} className="flex items-center gap-1 text-sm">
                   <MessageCircle className="size-5"/><span>{fmt(p.comments_count)}</span>
                 </Link>
                 <button onClick={() => navigator.share?.({ url: window.location.origin + `/post/${p.id}`, title: "Aestra" })} className="text-sm">
@@ -180,9 +180,9 @@ function Comunidade() {
                 </button>
               </div>
               {p.caption && (
-                <p className="text-sm mt-2"><Link to={`/u/${p.profiles.username}`} className="font-semibold mr-1">{p.profiles.username}</Link>{p.caption}</p>
+                <p className="text-sm mt-2"><Link to={`/u/${p.profiles.username}` as any} className="font-semibold mr-1">{p.profiles.username}</Link>{p.caption}</p>
               )}
-              {p.comments_count > 0 && <Link to={`/post/${p.id}`} className="text-xs text-muted-foreground mt-1 inline-block">Ver {p.comments_count} comentários</Link>}
+              {p.comments_count > 0 && <Link to={`/post/${p.id}` as any} className="text-xs text-muted-foreground mt-1 inline-block">Ver {p.comments_count} comentários</Link>}
             </div>
           </article>
         ))}

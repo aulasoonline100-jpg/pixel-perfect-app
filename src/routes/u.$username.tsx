@@ -101,7 +101,7 @@ function UserProfile() {
 
       <section className="px-1 mt-5 grid grid-cols-3 gap-1">
         {posts.data?.map((post: any) => (
-          <Link key={post.id} to={`/post/${post.id}`} className="aspect-square overflow-hidden bg-secondary">
+          <Link key={post.id} to={`/post/${post.id}` as any} className="aspect-square overflow-hidden bg-secondary">
             {post.media_type === "image" ? <img src={post.media_url} alt="" className="w-full h-full object-cover"/> : <video src={post.media_url} className="w-full h-full object-cover"/>}
           </Link>
         ))}

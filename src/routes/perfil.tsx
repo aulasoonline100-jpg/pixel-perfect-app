@@ -84,7 +84,7 @@ function Perfil() {
 
       <section className="grid grid-cols-3 gap-1 mt-1">
         {posts.data?.map((p: any) => (
-          <Link key={p.id} to={`/post/${p.id}`} className="aspect-square overflow-hidden bg-secondary">
+          <Link key={p.id} to={`/post/${p.id}` as any} className="aspect-square overflow-hidden bg-secondary">
             {p.media_type === "image" ? <img src={p.media_url} alt="" className="w-full h-full object-cover" loading="lazy"/> : <video src={p.media_url} className="w-full h-full object-cover"/>}
           </Link>
         ))}

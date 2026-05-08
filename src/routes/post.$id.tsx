@@ -105,9 +105,9 @@ function PostView() {
       )}/>
       <article className="bg-white mx-5 rounded-3xl overflow-hidden shadow-card">
         <div className="flex items-center gap-2 p-3">
-          <Avatar url={p.profiles.avatar_url} name={p.profiles.display_name} size={38} to={`/u/${p.profiles.username}`}/>
+          <Avatar url={p.profiles.avatar_url} name={p.profiles.display_name} size={38} to={`/u/${p.profiles.username}` as any}/>
           <div>
-            <Link to={`/u/${p.profiles.username}`} className="text-sm font-semibold">{p.profiles.display_name}</Link>
+            <Link to={`/u/${p.profiles.username}` as any} className="text-sm font-semibold">{p.profiles.display_name}</Link>
             <p className="text-[10px] text-muted-foreground">@{p.profiles.username} • {timeAgo(p.created_at)}</p>
           </div>
         </div>
@@ -136,9 +136,9 @@ function PostView() {
         {comments.data?.length === 0 && <p className="text-xs text-muted-foreground">Seja a primeira a comentar ✦</p>}
         {comments.data?.map((c) => (
           <div key={c.id} className="flex gap-2 items-start">
-            <Avatar url={c.profiles.avatar_url} name={c.profiles.display_name} size={32} to={`/u/${c.profiles.username}`}/>
+            <Avatar url={c.profiles.avatar_url} name={c.profiles.display_name} size={32} to={`/u/${c.profiles.username}` as any}/>
             <div className="flex-1 bg-white rounded-2xl px-3 py-2 shadow-card">
-              <p className="text-xs"><Link to={`/u/${c.profiles.username}`} className="font-semibold mr-1">{c.profiles.username}</Link>{c.content}</p>
+              <p className="text-xs"><Link to={`/u/${c.profiles.username}` as any} className="font-semibold mr-1">{c.profiles.username}</Link>{c.content}</p>
               <p className="text-[10px] text-muted-foreground mt-1">{timeAgo(c.created_at)}</p>
             </div>
             {user?.id === c.user_id && <button onClick={() => delComment(c.id)} className="text-muted-foreground"><Trash2 className="size-3.5"/></button>}

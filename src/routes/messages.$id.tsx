@@ -55,7 +55,7 @@ function Chat() {
 
   return (
     <>
-      <ScreenHeader title={other.data?.display_name ?? "Conversa"} subtitle={other.data ? `@${other.data.username}` : ""} back="/messages" right={other.data && <Link to={`/u/${other.data.username}`}><Avatar url={other.data.avatar_url} name={other.data.display_name} size={38}/></Link>}/>
+      <ScreenHeader title={other.data?.display_name ?? "Conversa"} subtitle={other.data ? `@${other.data.username}` : ""} back="/messages" right={other.data && <Link to={`/u/${other.data.username}` as any}><Avatar url={other.data.avatar_url} name={other.data.display_name} size={38}/></Link>}/>
       <section className="px-5 space-y-2 pb-32">
         {msgs.data?.map((m: any) => (
           <div key={m.id} className={`flex ${m.sender_id === user?.id ? "justify-end" : "justify-start"}`}>

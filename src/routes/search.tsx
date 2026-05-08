@@ -41,7 +41,7 @@ function SearchPage() {
       <section className="px-5 mt-4 space-y-2">
         {!q && <p className="text-xs text-muted-foreground">Sugeridas</p>}
         {(q ? res.data : top.data)?.map((u: any) => (
-          <Link key={u.id} to={`/u/${u.username}`} className="flex items-center gap-3 bg-white rounded-2xl p-3 shadow-card">
+          <Link key={u.id} to={`/u/${u.username}` as any} className="flex items-center gap-3 bg-white rounded-2xl p-3 shadow-card">
             <Avatar url={u.avatar_url} name={u.display_name} size={44}/>
             <div className="flex-1">
               <p className="text-sm font-semibold">{u.display_name}</p>
