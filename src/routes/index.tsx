@@ -1,9 +1,11 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { Bell, ChevronRight, Check, Flame } from "lucide-react";
 import { useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { AppShell } from "@/components/AppShell";
 import { Orb } from "@/components/Orb";
 import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
 import rotinaImg from "@/assets/card-rotina.jpg";
 import alimImg from "@/assets/card-alimentacao.jpg";
 import treinosImg from "@/assets/card-treinos.jpg";
@@ -11,6 +13,7 @@ import banhoImg from "@/assets/card-banho.jpg";
 import cabeloImg from "@/assets/card-cabelo.jpg";
 import caixinhaImg from "@/assets/card-caixinha.jpg";
 import comunidadeImg from "@/assets/card-comunidade.jpg";
+import leituraImg from "@/assets/leitura-hero.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -22,13 +25,15 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const cards = [
+type CardItem = { to: string; img: string | null; title: string; sub: string; progress?: number; done?: boolean; badge?: number; orb?: boolean };
+const cards: CardItem[] = [
   { to: "/rotina", img: rotinaImg, title: "Rotina", sub: "5 / 7 tarefas", progress: 0.71 },
   { to: "/alimentacao", img: alimImg, title: "Alimentação", sub: "2 / 4 refeições", progress: 0.5 },
   { to: "/treinos", img: treinosImg, title: "Treinos", sub: "1 / 1 concluído", done: true },
   { to: "/banho", img: banhoImg, title: "Banho premium", sub: "Não iniciado" },
   { to: "/cabelo", img: cabeloImg, title: "Cabelo", sub: "Em andamento", progress: 0.4 },
   { to: "/caixinha", img: caixinhaImg, title: "Caixinha do dia", sub: "Disponível", badge: 1 },
+  { to: "/leitura", img: leituraImg, title: "Leitura", sub: "Livro da semana" },
   { to: "/comunidade", img: comunidadeImg, title: "Comunidade", sub: "Novas publicações", badge: 7 },
   { to: "/chat", img: null, title: "Chat com Aestra", sub: "Fale agora", orb: true },
 ];
@@ -37,6 +42,16 @@ function HomePage() {
   const { user, loading } = useAuth();
   const nav = useNavigate();
   useEffect(() => { if (!loading && !user) nav({ to: "/login" }); }, [loading, user, nav]);
+
+  const notif = useQuery({
+    queryKey: ["home-notif", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { count } = await supabase.from("notifications").select("*", { count: "exact", head: true }).eq("user_id", user!.id).eq("read", false);
+      return count ?? 0;
+    },
+  });
+  const unread = notif.data ?? 0;
 
   return (
     <AppShell>
@@ -48,10 +63,12 @@ function HomePage() {
             Sua <span className="text-primary font-medium">evolução</span>. Sua melhor versão.
           </p>
         </div>
-        <button className="relative size-10 rounded-full bg-white shadow-card flex items-center justify-center">
+        <Link to="/notifications" aria-label="Notificações" className="relative size-10 rounded-full bg-white shadow-card flex items-center justify-center">
           <Bell className="size-5 text-foreground" />
-          <span className="absolute -top-1 -right-1 size-5 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">3</span>
-        </button>
+          {unread > 0 && (
+            <span className="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-primary text-white text-[10px] flex items-center justify-center font-bold">{unread}</span>
+          )}
+        </Link>
       </div>
 
       <section className="px-5 mt-2 grid grid-cols-5 gap-3 items-center">
