@@ -25,7 +25,8 @@ export const Route = createFileRoute("/")({
   component: HomePage,
 });
 
-const cards = [
+type CardItem = { to: string; img: string | null; title: string; sub: string; progress?: number; done?: boolean; badge?: number; orb?: boolean };
+const cards: CardItem[] = [
   { to: "/rotina", img: rotinaImg, title: "Rotina", sub: "5 / 7 tarefas", progress: 0.71 },
   { to: "/alimentacao", img: alimImg, title: "Alimentação", sub: "2 / 4 refeições", progress: 0.5 },
   { to: "/treinos", img: treinosImg, title: "Treinos", sub: "1 / 1 concluído", done: true },
@@ -35,7 +36,7 @@ const cards = [
   { to: "/leitura", img: leituraImg, title: "Leitura", sub: "Livro da semana" },
   { to: "/comunidade", img: comunidadeImg, title: "Comunidade", sub: "Novas publicações", badge: 7 },
   { to: "/chat", img: null, title: "Chat com Aestra", sub: "Fale agora", orb: true },
-] as const;
+];
 
 function HomePage() {
   const { user, loading } = useAuth();
