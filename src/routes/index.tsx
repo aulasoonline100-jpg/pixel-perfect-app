@@ -34,6 +34,10 @@ const cards = [
 ];
 
 function HomePage() {
+  const { user, loading } = useAuth();
+  const nav = useNavigate();
+  useEffect(() => { if (!loading && !user) nav({ to: "/login" }); }, [loading, user, nav]);
+
   return (
     <AppShell>
       <div className="px-5 pt-6 pb-4 flex items-start justify-between">
