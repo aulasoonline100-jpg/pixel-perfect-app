@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as TreinosRouteImport } from './routes/treinos'
 import { Route as RotinaRouteImport } from './routes/rotina'
 import { Route as PerfilRouteImport } from './routes/perfil'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ComunidadeRouteImport } from './routes/comunidade'
 import { Route as ChatRouteImport } from './routes/chat'
 import { Route as CaixinhaRouteImport } from './routes/caixinha'
@@ -33,6 +34,11 @@ const RotinaRoute = RotinaRouteImport.update({
 const PerfilRoute = PerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ComunidadeRoute = ComunidadeRouteImport.update({
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
   '/treinos': typeof TreinosRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
   '/treinos': typeof TreinosRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/caixinha': typeof CaixinhaRoute
   '/chat': typeof ChatRoute
   '/comunidade': typeof ComunidadeRoute
+  '/login': typeof LoginRoute
   '/perfil': typeof PerfilRoute
   '/rotina': typeof RotinaRoute
   '/treinos': typeof TreinosRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/login'
     | '/perfil'
     | '/rotina'
     | '/treinos'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/login'
     | '/perfil'
     | '/rotina'
     | '/treinos'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/caixinha'
     | '/chat'
     | '/comunidade'
+    | '/login'
     | '/perfil'
     | '/rotina'
     | '/treinos'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   CaixinhaRoute: typeof CaixinhaRoute
   ChatRoute: typeof ChatRoute
   ComunidadeRoute: typeof ComunidadeRoute
+  LoginRoute: typeof LoginRoute
   PerfilRoute: typeof PerfilRoute
   RotinaRoute: typeof RotinaRoute
   TreinosRoute: typeof TreinosRoute
@@ -181,6 +194,13 @@ declare module '@tanstack/react-router' {
       path: '/perfil'
       fullPath: '/perfil'
       preLoaderRoute: typeof PerfilRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/comunidade': {
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   CaixinhaRoute: CaixinhaRoute,
   ChatRoute: ChatRoute,
   ComunidadeRoute: ComunidadeRoute,
+  LoginRoute: LoginRoute,
   PerfilRoute: PerfilRoute,
   RotinaRoute: RotinaRoute,
   TreinosRoute: TreinosRoute,
