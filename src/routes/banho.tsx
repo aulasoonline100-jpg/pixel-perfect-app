@@ -1,7 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AppShell, ScreenHeader } from "@/components/AppShell";
-import { ChevronRight, Sparkles, Bath, Heart, Zap, Leaf, Flower, Check, Music, Flame, Thermometer, ArrowLeft } from "lucide-react";
-import { useState } from "react";
+import { ChevronRight, Sparkles, Bath, Heart, Zap, Leaf, Flower, Check, Music, Flame, Thermometer, ArrowLeft, Pause, Play, Volume2 } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { AmbientPlayer, pickTrack } from "@/lib/ambient-audio";
 import banhoPremium from "@/assets/banho-premium.jpg";
 import banhoRelax from "@/assets/banho-relaxante.jpg";
 import banhoEnergy from "@/assets/banho-energizante.jpg";
@@ -266,14 +267,8 @@ function Immersive({ mode, step, onBack, onNext }: { mode: Mode; step: number; o
             </div>
           </div>
 
-          <div className="mt-5 bg-gradient-blush rounded-2xl p-3 flex items-center gap-3">
-            <div className="size-10 rounded-xl bg-white shadow-card flex items-center justify-center"><Music className="size-4 text-primary"/></div>
-            <div className="flex-1 min-w-0">
-              <p className="text-[11px] font-semibold truncate">{mode.music}</p>
-              <p className="text-[10px] text-muted-foreground">Sugestão Aestra</p>
-            </div>
-            <button className="size-9 rounded-full bg-gradient-primary text-white flex items-center justify-center shadow-glow">▶</button>
-          </div>
+          <AmbientPlayerCard music={mode.music} />
+
 
           <div className="fixed bottom-6 left-0 right-0 z-20 px-5">
             <div className="mx-auto max-w-[416px]">
@@ -286,6 +281,67 @@ function Immersive({ mode, step, onBack, onNext }: { mode: Mode; step: number; o
             </div>
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+function AmbientPlayerCard({ music }: { music: string }) {
+  const playerRef = useRef<AmbientPlayer | null>(null);
+  const [playing, setPlaying] = useState(false);
+  const [vol, setVol] = useState(0.35);
+  const [elapsed, setElapsed] = useState(0);
+  const track = pickTrack(music);
+
+  useEffect(() => {
+    if (!playerRef.current) playerRef.current = new AmbientPlayer();
+    return () => { playerRef.current?.stop(); playerRef.current = null; };
+  }, []);
+
+  useEffect(() => {
+    if (!playing) return;
+    const start = Date.now() - elapsed * 1000;
+    const t = setInterval(() => setElapsed((Date.now() - start) / 1000), 250);
+    return () => clearInterval(t);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [playing]);
+
+  const toggle = () => {
+    const p = playerRef.current!;
+    if (playing) { p.stop(); setPlaying(false); }
+    else { p.start(track, vol); setPlaying(true); }
+  };
+
+  const max = 600; // 10 min loop visualization
+  const pct = Math.min(100, (elapsed % max) / max * 100);
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+
+  return (
+    <div className="mt-5 bg-gradient-blush rounded-2xl p-3">
+      <div className="flex items-center gap-3">
+        <button onClick={toggle} aria-label={playing ? "Pausar" : "Tocar"} className="size-11 rounded-full bg-gradient-primary text-white flex items-center justify-center shadow-glow shrink-0">
+          {playing ? <Pause className="size-5"/> : <Play className="size-5 ml-0.5"/>}
+        </button>
+        <div className="flex-1 min-w-0">
+          <p className="text-[12px] font-semibold truncate">{track.label}</p>
+          <p className="text-[10px] text-muted-foreground">Som ambiente Aestra · ao vivo</p>
+        </div>
+        <Music className="size-4 text-primary shrink-0"/>
+      </div>
+      <div className="mt-3 flex items-center gap-2 text-[10px] text-muted-foreground">
+        <span>{fmt(elapsed)}</span>
+        <div className="flex-1 h-1.5 bg-white/70 rounded-full overflow-hidden">
+          <div className="h-full bg-gradient-primary rounded-full transition-[width]" style={{ width: `${pct}%` }} />
+        </div>
+        <span>∞</span>
+      </div>
+      <div className="mt-2 flex items-center gap-2">
+        <Volume2 className="size-3.5 text-muted-foreground"/>
+        <input
+          type="range" min={0} max={1} step={0.01} value={vol}
+          onChange={(e) => { const v = Number(e.target.value); setVol(v); playerRef.current?.setVolume(v); }}
+          className="flex-1 accent-primary h-1"
+        />
       </div>
     </div>
   );
