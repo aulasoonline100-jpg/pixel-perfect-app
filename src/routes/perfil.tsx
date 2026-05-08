@@ -1,6 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { AppShell } from "@/components/AppShell";
-import { Settings, Share2, BadgeCheck, Dumbbell, Salad, Sparkles, Heart, Plus } from "lucide-react";
+import { Settings, Share2, BadgeCheck, Dumbbell, Salad, Sparkles, Heart, Plus, LogOut, LogIn } from "lucide-react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/integrations/supabase/client";
 import treinos from "@/assets/card-treinos.jpg";
 import alim from "@/assets/card-alimentacao.jpg";
 import rotina from "@/assets/card-rotina.jpg";
@@ -22,11 +24,31 @@ const highlights = [
 ];
 
 function Perfil() {
+  const nav = useNavigate();
+  const [email, setEmail] = useState<string | null>(null);
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => setEmail(data.session?.user.email ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((_e, s) => setEmail(s?.user.email ?? null));
+    return () => sub.subscription.unsubscribe();
+  }, []);
+  const logout = async () => { await supabase.auth.signOut(); nav({ to: "/login" }); };
   return (
     <AppShell>
       <header className="px-5 pt-6 flex justify-between items-center">
         <h1 className="font-serif text-2xl tracking-[0.2em]">AESTRA</h1>
-        <div className="flex gap-3"><Share2 className="size-5"/><Settings className="size-5"/></div>
+        <div className="flex gap-3 items-center">
+          <Share2 className="size-5"/>
+          <Settings className="size-5"/>
+          {email ? (
+            <button onClick={logout} className="size-9 rounded-full bg-secondary flex items-center justify-center" aria-label="Sair">
+              <LogOut className="size-4 text-primary"/>
+            </button>
+          ) : (
+            <Link to="/login" className="size-9 rounded-full bg-gradient-primary flex items-center justify-center text-white" aria-label="Entrar">
+              <LogIn className="size-4"/>
+            </Link>
+          )}
+        </div>
       </header>
 
       <section className="px-5 mt-4 flex gap-4 items-start">
